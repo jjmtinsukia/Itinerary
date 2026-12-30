@@ -26,8 +26,14 @@
   .team-h h3{margin:0;font-size:16px}
   .team-h .sub{font-size:12px;color:var(--mute)}
   .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--good-soft);color:var(--good)}
-  .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
-  .map{min-height:300px;height:100%;background:#e9eff3}
+  .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:start}
+
+  /* Every map is drawn at one fixed pixel size (520 x 325) and then CSS-scaled to fit its
+     column. Screen and paper therefore show exactly the same tiles, zoom and framing. */
+  .mapwrap{position:relative;width:100%;aspect-ratio:16/10;background:#e9eff3;overflow:hidden}
+  .mapwrap > .map{position:absolute;top:0;left:0;width:520px;height:325px;
+    transform-origin:0 0;transform:scale(var(--map-scale,1))}
+
   .info{padding:14px 18px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
@@ -41,7 +47,10 @@
   .note{font-size:12px;color:var(--mute);margin-top:18px}
   .foot{margin-top:24px;font-size:12px;color:var(--mute)}
   .pbtn{font:600 13px Inter,system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-top:12px}
-  @media (max-width:760px){.body{grid-template-columns:1fr}.rules{grid-template-columns:repeat(2,1fr)}.map{min-height:260px}}
+  .filter-label{display:inline-flex;align-items:center;gap:8px;margin:12px 10px 0 0;font-size:13px;font-weight:600}
+  .filter-label select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  [hidden]{display:none!important}
+  @media (max-width:760px){.body{grid-template-columns:1fr}.rules{grid-template-columns:repeat(2,1fr)}}
   @page{size:A4 portrait;margin:12mm}
   @media print{
     html,body{background:#fff!important;color:#000;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -57,8 +66,10 @@
     .team{border:1px solid #999;border-radius:6px;margin:0 0 8px;break-inside:avoid;page-break-inside:avoid}
     .team-h{padding:8px 10px}
     .team-h h3{font-size:11pt}
-    .body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-    .map{height:200px!important;min-height:0!important}
+    .body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+    /* no height override here: the .mapwrap box keeps its 16:10 ratio and the fixed-size
+       map inside is simply scaled down, so the printed map is the screen map. */
+    .mapwrap{width:100%;aspect-ratio:16/10}
     .info{padding:8px 10px}
     .stats{margin-bottom:6px;gap:6px}
     .stat{padding:4px 6px}
@@ -88,15 +99,22 @@
     <div class="rule"><b>Meeting + field visit</b><span>Time at each scheme</span></div>
     <div class="rule"><b>08:30 → 13:25</b><span>Travel window</span></div>
   </div>
-  <button class="pbtn noprint" onclick="window.print()">Print (A4)</button>
+  <label class="filter-label noprint" for="divisionFilter">Division
+    <select id="divisionFilter" onchange="filterDivision(this.value)">
+      <option value="all">All divisions</option>
+      <option value="tinsukia">Tinsukia Division</option>
+      <option value="dibrugarh">Dibrugarh Division</option>
+    </select>
+  </label>
+  <button class="pbtn noprint" onclick="printItinerary()">Print selected division (A4)</button>
 </header>
 
-<h2 class="div">Tinsukia Division</h2>
+<h2 class="div" data-division="tinsukia">Tinsukia Division</h2>
 
-<section class="team">
+<section class="team" data-division="tinsukia">
   <div class="team-h"><div><h3>Team 1 · Jonglu Kuruka → Jugipather → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 1</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m1"></div>
+    <div class="mapwrap"><div class="map" id="m1"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>139 km</b><span>Total distance</span></div>
@@ -115,10 +133,10 @@
   </div>
 </section>
 
-<section class="team">
+<section class="team" data-division="tinsukia">
   <div class="team-h"><div><h3>Team 2 · Kopahbari → Kundil Shantinagar → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 2</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m2"></div>
+    <div class="mapwrap"><div class="map" id="m2"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>174 km</b><span>Total distance</span></div>
@@ -137,10 +155,10 @@
   </div>
 </section>
 
-<section class="team">
+<section class="team" data-division="tinsukia">
   <div class="team-h"><div><h3>Team 3 · Monmaw Gaon → Ahukhat → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 3</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m3"></div>
+    <div class="mapwrap"><div class="map" id="m3"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>112 km</b><span>Total distance</span></div>
@@ -159,10 +177,10 @@
   </div>
 </section>
 
-<section class="team">
+<section class="team" data-division="tinsukia">
   <div class="team-h"><div><h3>Team 4 · Enthem Nagapather → Raidang Bengali → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 4</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m4"></div>
+    <div class="mapwrap"><div class="map" id="m4"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>130 km</b><span>Total distance</span></div>
@@ -181,12 +199,12 @@
   </div>
 </section>
 
-<h2 class="div">Dibrugarh Division</h2>
+<h2 class="div" data-division="dibrugarh">Dibrugarh Division</h2>
 
-<section class="team">
+<section class="team" data-division="dibrugarh">
   <div class="team-h"><div><h3>Team 5 · Moidumia Gaon → Nahartoli T.E. Grant No. 1 → Convention Center</h3><div class="sub">Dibrugarh Division, Scheme pair 1</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m5"></div>
+    <div class="mapwrap"><div class="map" id="m5"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>116 km</b><span>Total distance</span></div>
@@ -205,10 +223,10 @@
   </div>
 </section>
 
-<section class="team">
+<section class="team" data-division="dibrugarh">
   <div class="team-h"><div><h3>Team 6 · Dulia → Alimur No. 1 → Convention Center</h3><div class="sub">Dibrugarh Division, Scheme pair 2</div></div><span class="tag">Reaches Convention Center 13:25 · 5 min early</span></div>
   <div class="body">
-    <div class="map" id="m6"></div>
+    <div class="mapwrap"><div class="map" id="m6"></div></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>103 km</b><span>Total distance</span></div>
@@ -227,7 +245,7 @@
   </div>
 </section>
 
-<p class="note">Hotel-to-scheme distances and times are Google Maps figures. </p>
+<p class="note">Venue-to-scheme distances and Travel Time are Google Maps figures. </p>
 
 <div class="foot">Regional Conference · Scheme Visit Itinerary (Updated) · Prepared 30 Dec 2026</div>
 
@@ -244,6 +262,11 @@ const TEAMS=[
  {id:"m5",color:"#17744C",a:{name:"Moidumia Gaon PWSS",lat:27.340806,lon:94.863611},b:{name:"Nahartoli T.E. Grant No. 1 PWSS",lat:27.473222,lon:95.102333}},
  {id:"m6",color:"#17744C",a:{name:"Dulia PWSS",lat:27.414833,lon:94.901972},b:{name:"Alimur No. 1 PWSS",lat:27.426889,lon:95.071278}}
 ];
+
+/* Every map is rendered at this exact pixel size and then CSS-scaled into its column.
+   The Leaflet size never changes, so screen and print show identical tiles, zoom and framing. */
+const MAP_W=520, MAP_H=325;
+
 /* Draws each leg along the road network (OpenStreetMap routing). Falls back to a dashed straight line if the router is unreachable. */
 async function drawLeg(entry,p,q,color){
   const u=`https://router.project-osrm.org/route/v1/driving/${p[1]},${p[0]};${q[1]},${q[0]}?overview=full&geometries=geojson`;
@@ -259,30 +282,46 @@ async function drawLeg(entry,p,q,color){
   L.polyline([p,q],{color,weight:3,opacity:.6,dashArray:"6 8"}).addTo(entry.group);
   fitTeam(entry);
 }
-/* Keep each map framed on its route when the layout changes (print, resize, print preview). */
-const MAPS=[];
-/* Frames each map tightly on its stops (hotel, two schemes, Convention Center). Road detours outside this frame are not forced into view. */
+
+/* Frames each map tightly on its stops (hotel, two schemes, Convention Center). The map's pixel
+   size is constant, so this view is the same on screen and on paper. */
 function fitTeam(entry){
   const b=L.latLngBounds(entry.points||[]);
   if(!b.isValid())return;
-  entry.map.invalidateSize({animate:false});
-  entry.map.fitBounds(b,{padding:[22,22],maxZoom:13,animate:false});
+  entry.map.fitBounds(b,{padding:[24,24],maxZoom:13,animate:false});
 }
-function refitMaps(){MAPS.forEach(fitTeam)}
-window.addEventListener("beforeprint",refitMaps);
-window.addEventListener("afterprint",refitMaps);
+
+/* Scale each fixed-size map to the width of its column. The column is narrower on paper,
+   so the printed map is the on-screen map, simply scaled down. */
+function updateScales(){
+  document.querySelectorAll(".mapwrap").forEach(w=>{
+    const px=w.clientWidth;
+    if(px)w.style.setProperty("--map-scale",(px/MAP_W).toFixed(5));
+  });
+}
+function filterDivision(division){
+  document.querySelectorAll("[data-division]").forEach(el=>{
+    el.hidden=division!=="all"&&el.dataset.division!==division;
+  });
+  updateScales();
+}
+function printItinerary(){updateScales();window.print();}
+window.addEventListener("beforeprint",updateScales);
+window.addEventListener("afterprint",()=>setTimeout(updateScales,60));
 const mq=window.matchMedia("print");
-if(mq.addEventListener)mq.addEventListener("change",()=>setTimeout(refitMaps,50));
-window.addEventListener("resize",()=>setTimeout(refitMaps,150));
+if(mq.addEventListener)mq.addEventListener("change",()=>{updateScales();setTimeout(updateScales,60)});
+window.addEventListener("resize",()=>setTimeout(updateScales,120));
+
 /* Clean circular markers for the hotel and the Convention Center: white disc, coloured ring, simple line icon. */
 const cleanIcon=(glyph,color)=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid ${color};box-shadow:0 2px 5px rgba(0,0,0,.25);display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></div>`,iconSize:[26,26],iconAnchor:[13,13]});
 const HOUSE_ICON='<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>';
 const CONV_ICON='<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/><path d="M9 12h6"/>';
 const pinIcon=(n,c)=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${c};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center"><span style="transform:rotate(45deg);color:#fff;font:700 11px Inter,sans-serif">${n}</span></div>`,iconSize:[26,26],iconAnchor:[13,26]});
+
 TEAMS.forEach(t=>{
-  const map=L.map(t.id,{scrollWheelZoom:false,attributionControl:true});
+  const map=L.map(t.id,{scrollWheelZoom:false,attributionControl:true,preferCanvas:true});
   const entry={map,group:L.featureGroup().addTo(map),points:[]};
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors"}).addTo(map);
   const H=[HOTEL.lat,HOTEL.lon],A=[t.a.lat,t.a.lon],B=[t.b.lat,t.b.lon],C=[CONV.lat,CONV.lon];
   entry.points=[H,A,B,C];
   drawLeg(entry,H,A,t.color);
@@ -292,9 +331,14 @@ TEAMS.forEach(t=>{
   L.marker(A,{icon:pinIcon(1,t.color)}).bindTooltip(t.a.name).addTo(map);
   L.marker(B,{icon:pinIcon(2,t.color)}).bindTooltip(t.b.name).addTo(map);
   L.marker(C,{icon:cleanIcon(CONV_ICON,"#17744C")}).bindTooltip(CONV.name).addTo(map);
-  MAPS.push(entry);
   fitTeam(entry);
 });
+
+updateScales();
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(updateScales);
+  document.querySelectorAll(".mapwrap").forEach(w=>ro.observe(w));
+}
 </script>
 </body>
 </html>
