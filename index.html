@@ -227,7 +227,7 @@
   </div>
 </section>
 
-<p class="note">Hotel-to-scheme distances and times are Google Maps figures. The final leg from each team's second scheme to the Convention Center uses the distances and travel times supplied by the district team. Route lines follow the road network (OpenStreetMap routing); if a road route cannot be loaded, a dashed straight line is shown instead. Convention Center: 27°31'10.5"N 95°21'06.8"E. Scheme order is as in the official list.</p>
+<p class="note">Hotel-to-scheme distances and times are Google Maps figures. </p>
 
 <div class="foot">Regional Conference · Scheme Visit Itinerary (Updated) · Prepared 30 Dec 2026</div>
 
@@ -245,44 +245,52 @@ const TEAMS=[
  {id:"m6",color:"#17744C",a:{name:"Dulia PWSS",lat:27.414833,lon:94.901972},b:{name:"Alimur No. 1 PWSS",lat:27.426889,lon:95.071278}}
 ];
 /* Draws each leg along the road network (OpenStreetMap routing). Falls back to a dashed straight line if the router is unreachable. */
-async function drawLeg(map,p,q,color){
+async function drawLeg(entry,p,q,color){
   const u=`https://router.project-osrm.org/route/v1/driving/${p[1]},${p[0]};${q[1]},${q[0]}?overview=full&geometries=geojson`;
   try{
     const r=await fetch(u);const j=await r.json();
     if(j.code==="Ok"&&j.routes&&j.routes[0]){
       const ll=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
-      L.polyline(ll,{color,weight:4,opacity:.9,lineJoin:"round"}).addTo(map);
+      L.polyline(ll,{color,weight:4,opacity:.9,lineJoin:"round"}).addTo(entry.group);
+      fitTeam(entry);
       return;
     }
   }catch(e){}
-  L.polyline([p,q],{color,weight:3,opacity:.6,dashArray:"6 8"}).addTo(map);
+  L.polyline([p,q],{color,weight:3,opacity:.6,dashArray:"6 8"}).addTo(entry.group);
+  fitTeam(entry);
 }
 /* Keep each map framed on its route when the layout changes (print, resize, print preview). */
 const MAPS=[];
-function refitMaps(){
-  MAPS.forEach(m=>{m.map.invalidateSize({animate:false});m.map.fitBounds(m.bounds,{padding:[14,14],animate:false})});
+/* Frames each map tightly on its stops (hotel, two schemes, Convention Center). Road detours outside this frame are not forced into view. */
+function fitTeam(entry){
+  const b=L.latLngBounds(entry.points||[]);
+  if(!b.isValid())return;
+  entry.map.invalidateSize({animate:false});
+  entry.map.fitBounds(b,{padding:[22,22],maxZoom:13,animate:false});
 }
+function refitMaps(){MAPS.forEach(fitTeam)}
 window.addEventListener("beforeprint",refitMaps);
 window.addEventListener("afterprint",refitMaps);
 const mq=window.matchMedia("print");
 if(mq.addEventListener)mq.addEventListener("change",()=>setTimeout(refitMaps,50));
 window.addEventListener("resize",()=>setTimeout(refitMaps,150));
 const pinIcon=(n,c)=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${c};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center"><span style="transform:rotate(45deg);color:#fff;font:700 11px Inter,sans-serif">${n}</span></div>`,iconSize:[26,26],iconAnchor:[13,26]});
-const labelIcon=(txt,bg,fg)=>L.divIcon({className:"",html:`<div style="background:${bg};color:${fg};font:700 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap">${txt}</div>`,iconSize:[120,22],iconAnchor:[60,11]});
+const labelIcon=(txt,bg,fg)=>L.divIcon({className:"",html:`<div style="background:${bg};color:${fg};font:700 10px Inter,sans-serif;padding:2px 5px;border-radius:5px;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;line-height:1.2">${txt}</div>`,iconSize:[28,16],iconAnchor:[14,8]});
 TEAMS.forEach(t=>{
   const map=L.map(t.id,{scrollWheelZoom:false,attributionControl:true});
+  const entry={map,group:L.featureGroup().addTo(map),points:[]};
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
   const H=[HOTEL.lat,HOTEL.lon],A=[t.a.lat,t.a.lon],B=[t.b.lat,t.b.lon],C=[CONV.lat,CONV.lon];
-  drawLeg(map,H,A,t.color);
-  drawLeg(map,A,B,t.color);
-  drawLeg(map,B,C,t.color);
-  L.marker(H,{icon:labelIcon("Hotel","#E5AD42","#162B40")}).bindTooltip(HOTEL.name).addTo(map);
+  entry.points=[H,A,B,C];
+  drawLeg(entry,H,A,t.color);
+  drawLeg(entry,A,B,t.color);
+  drawLeg(entry,B,C,t.color);
+  L.marker(H,{icon:labelIcon("H","#E5AD42","#162B40")}).bindTooltip(HOTEL.name).addTo(map);
   L.marker(A,{icon:pinIcon(1,t.color)}).bindTooltip(t.a.name).addTo(map);
   L.marker(B,{icon:pinIcon(2,t.color)}).bindTooltip(t.b.name).addTo(map);
-  L.marker(C,{icon:labelIcon("Convention Center","#17744C","#fff")}).bindTooltip(CONV.name).addTo(map);
-  const bounds=L.latLngBounds([H,A,B,C]);
-  map.fitBounds(bounds,{padding:[30,30]});
-  MAPS.push({map,bounds});
+  L.marker(C,{icon:labelIcon("CC","#17744C","#fff")}).bindTooltip(CONV.name).addTo(map);
+  MAPS.push(entry);
+  fitTeam(entry);
 });
 </script>
 </body>
