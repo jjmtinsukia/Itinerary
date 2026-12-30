@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regional Conference: Scheme Visit Itinerary</title>
+<title>Regional Conference: Scheme Visit Itinerary (Updated)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -20,15 +20,12 @@
   .rule{background:var(--soft);border-radius:8px;padding:10px 12px}
   .rule b{display:block;font-size:17px;color:var(--accent)}
   .rule span{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-  .alert{background:var(--crit-soft);border:1px solid #E7B9B5;color:var(--crit);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13px}
-  .alert b{color:var(--crit)}
   h2.div{font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
   .team{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;break-inside:avoid}
   .team-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
   .team-h h3{margin:0;font-size:16px}
   .team-h .sub{font-size:12px;color:var(--mute)}
   .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--good-soft);color:var(--good)}
-  .tag.late{background:var(--crit-soft);color:var(--crit)}
   .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
   .map{min-height:300px;height:100%;background:#e9eff3}
   .info{padding:14px 18px}
@@ -41,11 +38,10 @@
   td.t{width:58px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
   td.e{color:var(--mute)}
   tr:last-child td{border-bottom:0}
-  .leg{font-size:11px;color:var(--mute);margin-top:6px}
   .note{font-size:12px;color:var(--mute);margin-top:18px}
   .foot{margin-top:24px;font-size:12px;color:var(--mute)}
-  @media (max-width:760px){.body{grid-template-columns:1fr}.rules{grid-template-columns:repeat(2,1fr)}.map{min-height:260px}}
   .pbtn{font:600 13px Inter,system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-top:12px}
+  @media (max-width:760px){.body{grid-template-columns:1fr}.rules{grid-template-columns:repeat(2,1fr)}.map{min-height:260px}}
   @page{size:A4 portrait;margin:12mm}
   @media print{
     html,body{background:#fff!important;color:#000;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -83,103 +79,103 @@
   <div class="meta">
     <span>Date: <b>Friday, 8 January 2027</b></span>
     <span>Start: <b>08:30 from Hotel</b></span>
-    <span>Return: <b>by 13:30 to Hotel</b></span>
+    <span>Report to: <b>Convention Center by 13:30</b></span>
     <span>Base: <b>The Solitaire Bliss, Bypass Road, Tinsukia</b></span>
   </div>
-  <button class="pbtn noprint" onclick="window.print()">Print (A4)</button>
   <div class="rules">
     <div class="rule"><b>6</b><span>Teams</span></div>
     <div class="rule"><b>12</b><span>Schemes visited</span></div>
     <div class="rule"><b>30 min</b><span>Meeting per scheme</span></div>
     <div class="rule"><b>08:30 → 13:30</b><span>Travel window</span></div>
   </div>
+  <button class="pbtn noprint" onclick="window.print()">Print (A4)</button>
 </header>
 
 <h2 class="div">Tinsukia Division</h2>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 1 · Jonglu Kuruka → Jugipather</h3><div class="sub">Tinsukia Division, Scheme pair 1</div></div><span class="tag">Returns 12:53</span></div>
+  <div class="team-h"><div><h3>Team 1 · Jonglu Kuruka → Jugipather → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 1</div></div><span class="tag">Reaches Convention Center 13:03 · 27 min early</span></div>
   <div class="body">
     <div class="map" id="m1"></div>
     <div class="info">
       <div class="stats">
-        <div class="stat"><b>134 km</b><span>Total distance</span></div>
-        <div class="stat"><b>3 h 23 min</b><span>Total travel</span></div>
-        <div class="stat"><b>12:53</b><span>Back at hotel</span></div>
+        <div class="stat"><b>139 km</b><span>Total distance</span></div>
+        <div class="stat"><b>3 h 33 min</b><span>Total travel</span></div>
+        <div class="stat"><b>13:03</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Jonglu Kuruka, 62 km, 90 min</td></tr>
         <tr><td class="t">10:00</td><td><b>Arrive Jonglu Kuruka PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">10:30</td><td>Depart for Jugipather</td><td class="e">67 km, 1 h 43 min</td></tr>
         <tr><td class="t">12:13</td><td><b>Arrive Jugipather PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">12:43</td><td>Depart for hotel</td><td class="e">5 km, 10 min</td></tr>
-        <tr><td class="t">12:53</td><td><b>Arrive hotel</b></td><td class="e">37 min to spare</td></tr>
+        <tr><td class="t">12:43</td><td>Depart for Convention Center</td><td class="e">9.7 km, 20 min</td></tr>
+        <tr><td class="t">13:03</td><td><b>Arrive Convention Center</b></td><td class="e">27 min before deadline</td></tr>
       </table>
     </div>
   </div>
 </section>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 2 · Kopahbari → Kundil Shantinagar</h3><div class="sub">Tinsukia Division, Scheme pair 2</div></div><span class="tag late">Returns 13:37 · 7 min late</span></div>
+  <div class="team-h"><div><h3>Team 2 · Kopahbari → Kundil Shantinagar → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 2</div></div><span class="tag">Reaches Convention Center 13:22 · 8 min early</span></div>
   <div class="body">
     <div class="map" id="m2"></div>
     <div class="info">
       <div class="stats">
-        <div class="stat"><b>181 km</b><span>Total distance</span></div>
-        <div class="stat"><b>4 h 7 min</b><span>Total travel</span></div>
-        <div class="stat"><b>13:37</b><span>Back at hotel</span></div>
+        <div class="stat"><b>174 km</b><span>Total distance</span></div>
+        <div class="stat"><b>3 h 52 min</b><span>Total travel</span></div>
+        <div class="stat"><b>13:22</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Kopahbari, 46 km, 70 min</td></tr>
         <tr><td class="t">09:40</td><td><b>Arrive Kopahbari PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">10:10</td><td>Depart for Kundil Shantinagar</td><td class="e">45 km, 57 min</td></tr>
         <tr><td class="t">11:07</td><td><b>Arrive Kundil Shantinagar PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">11:37</td><td>Depart for hotel</td><td class="e">90 km, 120 min</td></tr>
-        <tr><td class="t">13:37</td><td><b>Arrive hotel</b></td><td class="e" style="color:var(--crit)">7 min after deadline</td></tr>
+        <tr><td class="t">11:37</td><td>Depart for Convention Center</td><td class="e">83 km, 105 min</td></tr>
+        <tr><td class="t">13:22</td><td><b>Arrive Convention Center</b></td><td class="e">8 min before deadline</td></tr>
       </table>
     </div>
   </div>
 </section>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 3 · Monmaw Gaon → Ahukhat</h3><div class="sub">Tinsukia Division, Scheme pair 3</div></div><span class="tag">Returns 12:31</span></div>
+  <div class="team-h"><div><h3>Team 3 · Monmaw Gaon → Ahukhat → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 3</div></div><span class="tag">Reaches Convention Center 12:21 · 69 min early</span></div>
   <div class="body">
     <div class="map" id="m3"></div>
     <div class="info">
       <div class="stats">
-        <div class="stat"><b>116 km</b><span>Total distance</span></div>
-        <div class="stat"><b>3 h 1 min</b><span>Total travel</span></div>
-        <div class="stat"><b>12:31</b><span>Back at hotel</span></div>
+        <div class="stat"><b>112 km</b><span>Total distance</span></div>
+        <div class="stat"><b>2 h 51 min</b><span>Total travel</span></div>
+        <div class="stat"><b>12:21</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Monmaw Gaon, 57 km, 85 min</td></tr>
         <tr><td class="t">09:55</td><td><b>Arrive Monmaw Gaon PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">10:25</td><td>Depart for Ahukhat</td><td class="e">48 km, 1 h 16 min</td></tr>
         <tr><td class="t">11:41</td><td><b>Arrive Ahukhat PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">12:11</td><td>Depart for hotel</td><td class="e">11 km, 20 min</td></tr>
-        <tr><td class="t">12:31</td><td><b>Arrive hotel</b></td><td class="e">59 min to spare</td></tr>
+        <tr><td class="t">12:11</td><td>Depart for Convention Center</td><td class="e">7 km, 10 min</td></tr>
+        <tr><td class="t">12:21</td><td><b>Arrive Convention Center</b></td><td class="e">69 min before deadline</td></tr>
       </table>
     </div>
   </div>
 </section>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 4 · Enthem Nagapather → Raidang Bengali</h3><div class="sub">Tinsukia Division, Scheme pair 4</div></div><span class="tag">Returns 12:45</span></div>
+  <div class="team-h"><div><h3>Team 4 · Enthem Nagapather → Raidang Bengali → Convention Center</h3><div class="sub">Tinsukia Division, Scheme pair 4</div></div><span class="tag">Reaches Convention Center 12:40 · 50 min early</span></div>
   <div class="body">
     <div class="map" id="m4"></div>
     <div class="info">
       <div class="stats">
         <div class="stat"><b>130 km</b><span>Total distance</span></div>
-        <div class="stat"><b>3 h 15 min</b><span>Total travel</span></div>
-        <div class="stat"><b>12:45</b><span>Back at hotel</span></div>
+        <div class="stat"><b>3 h 10 min</b><span>Total travel</span></div>
+        <div class="stat"><b>12:40</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Enthem Nagapather, 62 km, 90 min</td></tr>
         <tr><td class="t">10:00</td><td><b>Arrive Enthem Nagapather PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">10:30</td><td>Depart for Raidang Bengali</td><td class="e">36 km, 60 min</td></tr>
         <tr><td class="t">11:30</td><td><b>Arrive Raidang Bengali PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">12:00</td><td>Depart for hotel</td><td class="e">32 km, 45 min</td></tr>
-        <tr><td class="t">12:45</td><td><b>Arrive hotel</b></td><td class="e">45 min to spare</td></tr>
+        <tr><td class="t">12:00</td><td>Depart for Convention Center</td><td class="e">32 km, 40 min</td></tr>
+        <tr><td class="t">12:40</td><td><b>Arrive Convention Center</b></td><td class="e">50 min before deadline</td></tr>
       </table>
     </div>
   </div>
@@ -188,57 +184,58 @@
 <h2 class="div">Dibrugarh Division</h2>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 5 · Moidumia Gaon → Nahartoli T.E. Grant No. 1</h3><div class="sub">Dibrugarh Division, Scheme pair 1</div></div><span class="tag">Returns 11:43</span></div>
+  <div class="team-h"><div><h3>Team 5 · Moidumia Gaon → Nahartoli T.E. Grant No. 1 → Convention Center</h3><div class="sub">Dibrugarh Division, Scheme pair 1</div></div><span class="tag">Reaches Convention Center 11:50 · 100 min early</span></div>
   <div class="body">
     <div class="map" id="m5"></div>
     <div class="info">
       <div class="stats">
-        <div class="stat"><b>112 km</b><span>Total distance</span></div>
-        <div class="stat"><b>2 h 13 min</b><span>Total travel</span></div>
-        <div class="stat"><b>11:43</b><span>Back at hotel</span></div>
+        <div class="stat"><b>116 km</b><span>Total distance</span></div>
+        <div class="stat"><b>2 h 20 min</b><span>Total travel</span></div>
+        <div class="stat"><b>11:50</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Moidumia Gaon, 55 km, 65 min</td></tr>
         <tr><td class="t">09:35</td><td><b>Arrive Moidumia Gaon PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">10:05</td><td>Depart for Nahartoli</td><td class="e">33 km, 40 min</td></tr>
         <tr><td class="t">10:45</td><td><b>Arrive Nahartoli T.E. Grant No. 1 PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">11:15</td><td>Depart for hotel</td><td class="e">24 km, 28 min</td></tr>
-        <tr><td class="t">11:43</td><td><b>Arrive hotel</b></td><td class="e">1 h 47 min to spare</td></tr>
+        <tr><td class="t">11:15</td><td>Depart for Convention Center</td><td class="e">28 km, 35 min</td></tr>
+        <tr><td class="t">11:50</td><td><b>Arrive Convention Center</b></td><td class="e">100 min before deadline</td></tr>
       </table>
     </div>
   </div>
 </section>
 
 <section class="team">
-  <div class="team-h"><div><h3>Team 6 · Dulia → Alimur No. 1</h3><div class="sub">Dibrugarh Division, Scheme pair 2</div></div><span class="tag">Returns 11:41</span></div>
+  <div class="team-h"><div><h3>Team 6 · Dulia → Alimur No. 1 → Convention Center</h3><div class="sub">Dibrugarh Division, Scheme pair 2</div></div><span class="tag">Reaches Convention Center 11:48 · 102 min early</span></div>
   <div class="body">
     <div class="map" id="m6"></div>
     <div class="info">
       <div class="stats">
-        <div class="stat"><b>99 km</b><span>Total distance</span></div>
-        <div class="stat"><b>2 h 11 min</b><span>Total travel</span></div>
-        <div class="stat"><b>11:41</b><span>Back at hotel</span></div>
+        <div class="stat"><b>103 km</b><span>Total distance</span></div>
+        <div class="stat"><b>2 h 18 min</b><span>Total travel</span></div>
+        <div class="stat"><b>11:48</b><span>At Convention Center</span></div>
       </div>
       <table>
         <tr><td class="t">08:30</td><td>Depart hotel</td><td class="e">Hotel to Dulia, 45 km, 55 min</td></tr>
         <tr><td class="t">09:25</td><td><b>Arrive Dulia PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
         <tr><td class="t">09:55</td><td>Depart for Alimur</td><td class="e">23 km, 33 min</td></tr>
         <tr><td class="t">10:28</td><td><b>Arrive Alimur No. 1 PWSS</b></td><td class="e">Meeting, 30 min</td></tr>
-        <tr><td class="t">10:58</td><td>Depart for hotel</td><td class="e">31 km, 43 min</td></tr>
-        <tr><td class="t">11:41</td><td><b>Arrive hotel</b></td><td class="e">1 h 49 min to spare</td></tr>
+        <tr><td class="t">10:58</td><td>Depart for Convention Center</td><td class="e">35 km, 50 min</td></tr>
+        <tr><td class="t">11:48</td><td><b>Arrive Convention Center</b></td><td class="e">102 min before deadline</td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<p class="note">Travel times are estimates from the dashboard's Field Atlas and the distances supplied by the district team. The return leg from the second scheme is assumed to take the same time as the hotel-to-scheme leg. Route lines follow the road network (OpenStreetMap routing); if a road route cannot be loaded, a dashed straight line is shown instead. Scheme order is as in the official list.</p>
+<p class="note">Hotel-to-scheme distances and times are Google Maps figures. The final leg from each team's second scheme to the Convention Center uses the distances and travel times supplied by the district team. Route lines follow the road network (OpenStreetMap routing); if a road route cannot be loaded, a dashed straight line is shown instead. Convention Center: 27°31'10.5"N 95°21'06.8"E. Scheme order is as in the official list.</p>
 
-<div class="foot">Regional Conference · Scheme Visit Itinerary · Prepared 30 Dec 2026</div>
+<div class="foot">Regional Conference · Scheme Visit Itinerary (Updated) · Prepared 30 Dec 2026</div>
 
 </div>
 
 <script>
 const HOTEL={name:"The Solitaire Bliss (Hotel)",lat:27.498422,lon:95.317933};
+const CONV={name:"Convention Center",lat:27.519583,lon:95.351889};
 const TEAMS=[
  {id:"m1",color:"#0B6E99",a:{name:"Jonglu Kuruka PWSS",lat:27.294639,lon:95.570639},b:{name:"Jugipather PWSS",lat:27.475889,lon:95.290444}},
  {id:"m2",color:"#0B6E99",a:{name:"Kopahbari PWSS",lat:27.685472,lon:95.567222},b:{name:"Kundil Shantinagar PWSS",lat:27.853472,lon:95.684694}},
@@ -248,51 +245,42 @@ const TEAMS=[
  {id:"m6",color:"#17744C",a:{name:"Dulia PWSS",lat:27.414833,lon:94.901972},b:{name:"Alimur No. 1 PWSS",lat:27.426889,lon:95.071278}}
 ];
 /* Draws each leg along the road network (OpenStreetMap routing). Falls back to a dashed straight line if the router is unreachable. */
-async function drawLeg(map,p,q,color,bounds){
+async function drawLeg(map,p,q,color){
   const u=`https://router.project-osrm.org/route/v1/driving/${p[1]},${p[0]};${q[1]},${q[0]}?overview=full&geometries=geojson`;
   try{
     const r=await fetch(u);const j=await r.json();
     if(j.code==="Ok"&&j.routes&&j.routes[0]){
       const ll=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
       L.polyline(ll,{color,weight:4,opacity:.9,lineJoin:"round"}).addTo(map);
-      bounds.extend(ll);
-      scheduleMapRefit();
       return;
     }
   }catch(e){}
   L.polyline([p,q],{color,weight:3,opacity:.6,dashArray:"6 8"}).addTo(map);
 }
-/* Refit after the browser has applied its print dimensions, not just beforeprint. */
+/* Keep each map framed on its route when the layout changes (print, resize, print preview). */
 const MAPS=[];
 function refitMaps(){
-  MAPS.forEach(m=>{
-    m.map.invalidateSize({animate:false});
-    m.map.fitBounds(m.bounds,{padding:[14,14],animate:false});
-  });
+  MAPS.forEach(m=>{m.map.invalidateSize({animate:false});m.map.fitBounds(m.bounds,{padding:[14,14],animate:false})});
 }
-function scheduleMapRefit(){
-  requestAnimationFrame(()=>{
-    refitMaps();
-    setTimeout(refitMaps,200);
-  });
-}
-window.addEventListener("beforeprint",scheduleMapRefit);
-window.addEventListener("afterprint",scheduleMapRefit);
+window.addEventListener("beforeprint",refitMaps);
+window.addEventListener("afterprint",refitMaps);
 const mq=window.matchMedia("print");
-if(mq.addEventListener)mq.addEventListener("change",scheduleMapRefit);
+if(mq.addEventListener)mq.addEventListener("change",()=>setTimeout(refitMaps,50));
 window.addEventListener("resize",()=>setTimeout(refitMaps,150));
-const icon=(n,c)=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${c};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center"><span style="transform:rotate(45deg);color:#fff;font:700 11px Inter,sans-serif">${n}</span></div>`,iconSize:[26,26],iconAnchor:[13,26]});
+const pinIcon=(n,c)=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${c};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center"><span style="transform:rotate(45deg);color:#fff;font:700 11px Inter,sans-serif">${n}</span></div>`,iconSize:[26,26],iconAnchor:[13,26]});
+const labelIcon=(txt,bg,fg)=>L.divIcon({className:"",html:`<div style="background:${bg};color:${fg};font:700 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap">${txt}</div>`,iconSize:[120,22],iconAnchor:[60,11]});
 TEAMS.forEach(t=>{
   const map=L.map(t.id,{scrollWheelZoom:false,attributionControl:true});
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap"}).addTo(map);
-  const H=[HOTEL.lat,HOTEL.lon],A=[t.a.lat,t.a.lon],B=[t.b.lat,t.b.lon];
-  const bounds=L.latLngBounds([H,A,B]);
-  drawLeg(map,H,A,t.color,bounds);
-  drawLeg(map,A,B,t.color,bounds);
-  drawLeg(map,B,H,t.color,bounds);
-  L.marker(H,{icon:L.divIcon({className:"",html:`<div style="background:#E5AD42;color:#162B40;font:700 11px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap">Hotel</div>`,iconSize:[60,22],iconAnchor:[30,11]})}).bindTooltip(HOTEL.name).addTo(map);
-  L.marker(A,{icon:icon(1,t.color)}).bindTooltip(t.a.name).addTo(map);
-  L.marker(B,{icon:icon(2,t.color)}).bindTooltip(t.b.name).addTo(map);
+  const H=[HOTEL.lat,HOTEL.lon],A=[t.a.lat,t.a.lon],B=[t.b.lat,t.b.lon],C=[CONV.lat,CONV.lon];
+  drawLeg(map,H,A,t.color);
+  drawLeg(map,A,B,t.color);
+  drawLeg(map,B,C,t.color);
+  L.marker(H,{icon:labelIcon("Hotel","#E5AD42","#162B40")}).bindTooltip(HOTEL.name).addTo(map);
+  L.marker(A,{icon:pinIcon(1,t.color)}).bindTooltip(t.a.name).addTo(map);
+  L.marker(B,{icon:pinIcon(2,t.color)}).bindTooltip(t.b.name).addTo(map);
+  L.marker(C,{icon:labelIcon("Convention Center","#17744C","#fff")}).bindTooltip(CONV.name).addTo(map);
+  const bounds=L.latLngBounds([H,A,B,C]);
   map.fitBounds(bounds,{padding:[30,30]});
   MAPS.push({map,bounds});
 });
